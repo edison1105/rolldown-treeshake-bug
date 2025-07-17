@@ -1,0 +1,20 @@
+{
+  "name": "rolldown-demo",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "build":"npm run build:rolldown:prod && npm run build:rollup:prod",
+    "build:rolldown:prod": "NODE_ENV=production rolldown -c",
+    "build:rollup:prod": "NODE_ENV=production rollup -c"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@rollup/plugin-replace": "^6.0.2",
+    "rolldown": "1.0.0-beta.27",
+    "rollup": "^4.45.1"
+  }
+}
