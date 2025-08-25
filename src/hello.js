@@ -1,19 +1,14 @@
-export function hello() {
-  console.log('Hello Rolldown!');
+const extend = Object.assign
+const isFunction = (val) => typeof val == "function";
 
-  // expected to be removed in production build
-  const say = ()=>{
-    bar();
-  }
-
-  __DEV__ && say()
-  __DEV__ && foo();
+export function defineComponent(options, extraOptions) {
+  return isFunction(options) 
+  ? /* #__PURE__ */ (() => extend({}, extraOptions, { setup: options, name: options.name}))() 
+  : options
 }
 
-export function bar(){
-  console.log('This is a bar function');
-}
+const _sfc_main = defineComponent({
+  
+});
+export default _sfc_main
 
-export function foo(){
-  console.log('This is a foo function');
-}

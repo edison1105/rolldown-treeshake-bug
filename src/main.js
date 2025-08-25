@@ -1,3 +1,3 @@
-import { hello } from './hello.js';
+import './hello.js';
 
-hello();
+console.log('Hello');

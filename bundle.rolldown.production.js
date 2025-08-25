@@ -1,16 +1,10 @@
-//#region src/hello.js
-function hello() {
-	console.log("Hello Rolldown!");
-	const say = () => {
-		bar();
-	};
+const extend = Object.assign;
+const isFunction = (val) => typeof val == "function";
+function defineComponent(options, extraOptions) {
+	return isFunction(options) ? /* @__PURE__ */ (() => extend({}, extraOptions, {
+		setup: options,
+		name: options.name
+	}))() : options;
 }
-function bar() {
-	console.log("This is a bar function");
-}
-
-//#endregion
-//#region src/main.js
-hello();
-
-//#endregion
+const _sfc_main = defineComponent({});
+console.log("Hello");

@@ -1,5 +1,1 @@
-function hello() {
-  console.log('Hello Rolldown!');
-}
-
-hello();
+console.log('Hello');
